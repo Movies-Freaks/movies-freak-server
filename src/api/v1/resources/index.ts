@@ -10,6 +10,9 @@ import WatchHubsResource from './watchHubs';
 // Middlewares
 import authenticate from '../middlewares/authenticate';
 import parseQuerySort from '../middlewares/parseQuerySort';
+import validateBody from '../middlewares/validateBody';
+
+import { SignUpBody } from '../schemas';
 
 export default class MoviesFreakAPI {
   private app: any;
@@ -31,7 +34,7 @@ export default class MoviesFreakAPI {
     this.app.registerResource('/movies/:movieId', movieResource);
     this.app.registerResource('/profile', profileResource, [authenticate]);
     this.app.registerResource('/signIn', signInResource);
-    this.app.registerResource('/signUp', signUpResource);
+    this.app.registerResource('/signUp', signUpResource, [validateBody('POST', SignUpBody)]);
     this.app.registerResource('/watchHubs', watchHubsResource, [authenticate, parseQuerySort]);
     this.app.registerResource('/watchHubs/:watchHubId', watchHubResource, [authenticate]);
   }

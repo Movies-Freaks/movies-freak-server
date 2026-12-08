@@ -9,6 +9,9 @@ import { SessionSchema } from 'database/schemas';
 
 type Body = {
   email: string,
+  name?: string,
+  firstLastName?: string,
+  secondLastName?: string,
   username: string,
   password: string
 }
@@ -16,20 +19,30 @@ type Body = {
 export default class SignUpResource extends Monopoly {
   async onPost(request: Request): Promise<Response<SessionSchema>> {
     const database: Database = this.getTitle('database');
-    const { email, username, password }= (request.body ?? {}) as Body;
+    const {
+      email,
+      name,
+      firstLastName,
+      secondLastName,
+      username,
+      password
+    } = (request.body ?? {}) as Body;
 
     const signUp = new SignUp(
       database,
       email,
       username,
-      password
+      password,
+      name,
+      firstLastName,
+      secondLastName
     );
 
     let session: Session;
 
     try {
       session = await signUp.execute()
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof UsernameAlreadyUsed) {
         throw new HTTPConflict('USERNAME_ALREADY_USED');
       }

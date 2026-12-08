@@ -8,7 +8,10 @@ export default class SignUp {
     private database: Database,
     private email: string,
     private username: string,
-    private password: string
+    private password: string,
+    private name?: string,
+    private firstLastName?: string,
+    private secondLastName?: string
   ) {}
 
   async execute() {
@@ -16,7 +19,7 @@ export default class SignUp {
 
     try {
       user = await this.createUser();
-    } catch (error) {
+    } catch (error: any) {
       if (error instanceof UsernameAlreadyExists) {
         throw new UsernameAlreadyUsed(this.username, error);
       }
@@ -31,7 +34,7 @@ export default class SignUp {
 
     try {
       session = await this.createSession(user);
-    } catch (error) {
+    } catch (error: any) {
       throw new CouldNotSignUp(error);
     }
 
@@ -41,7 +44,10 @@ export default class SignUp {
   protected async createUser() {
     const user = new User({
       email: this.email,
+      name: this.name,
       username: this.username,
+      firstLastName: this.firstLastName ?? this.username,
+      secondLastName: this.secondLastName,
     });
 
     user.addPassword(this.password);

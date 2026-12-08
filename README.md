@@ -44,6 +44,8 @@ cp sample.env .env/{environment}.env
 
 ## Tests
 
+Run `yarn test` to execute the tests in `tests/src`, or pass a test file or directory to run a subset (for example, `yarn test tests/src/unit`). SQL tests require the test database to be configured and migrated.
+
 We have our own test framework called `Classpuccino`, you can find it on the `jesusx21` module.
 To create a test you just need to create a file with the extension `.test.ts` and export a class that extends from the Classpuccion Test Case.
 
