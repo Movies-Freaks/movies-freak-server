@@ -11,8 +11,9 @@ import WatchHubsResource from './watchHubs';
 import authenticate from '../middlewares/authenticate';
 import parseQuerySort from '../middlewares/parseQuerySort';
 import validateBody from '../middlewares/validateBody';
-
-import { SignUpBody } from '../schemas';
+import { createMovieBody, signInBody, SignUpBody, watchHubBody } from '../schemas';
+import { WatchHubPrivacy } from 'moviesFreak/entities/types';
+import { isEmpty } from 'lodash';
 
 export default class MoviesFreakAPI {
   private app: any;
@@ -30,12 +31,26 @@ export default class MoviesFreakAPI {
     const watchHubResource = new WatchHubResource();
     const watchHubsResource = new WatchHubsResource();
 
-    this.app.registerResource('/movies', moviesResource, [parseQuerySort]);
+    this.app.registerResource('/movies', moviesResource, [
+      parseQuerySort,
+      validateBody('POST', createMovieBody, (body) => (
+        isEmpty(body?.imdbId) ? 'MISSING_IMDB_ID' : undefined
+      ))
+    ]);
     this.app.registerResource('/movies/:movieId', movieResource);
     this.app.registerResource('/profile', profileResource, [authenticate]);
-    this.app.registerResource('/signIn', signInResource);
+    this.app.registerResource('/signIn', signInResource, [validateBody('POST', signInBody)]);
     this.app.registerResource('/signUp', signUpResource, [validateBody('POST', SignUpBody)]);
-    this.app.registerResource('/watchHubs', watchHubsResource, [authenticate, parseQuerySort]);
-    this.app.registerResource('/watchHubs/:watchHubId', watchHubResource, [authenticate]);
+    this.app.registerResource('/watchHubs', watchHubsResource, [
+      authenticate,
+      parseQuerySort,
+      validateBody('POST', watchHubBody, (body) => (
+        !Object.values(WatchHubPrivacy).includes(body?.privacy) ? 'PRIVACY_NOT_SUPPORTED' : undefined
+      ))
+    ]);
+    this.app.registerResource('/watchHubs/:watchHubId', watchHubResource, [
+      authenticate,
+      validateBody('PUT', watchHubBody)
+    ]);
   }
 }

@@ -23,7 +23,7 @@ export default function validateBody(
   return (request: Request & { method: string }) => {
     if (request.method !== method) return;
 
-    const result = validate(request.body, schema);
+    const result = validate(request.body ?? null, schema);
     if (result.valid) return;
 
     const code = getErrorCode?.(request.body) ?? 'INVALID_REQUEST_BODY';

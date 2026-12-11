@@ -37,7 +37,6 @@ export default class WatchHubResource extends Monopoly {
   async onPut(request: Request): Promise<Response<WatchHubSchema>> {
     const database: Database = this.getTitle('database');
     const { watchHubId }: { watchHubId?: UUID } = request.params ?? {};
-    // TODO: Validate request body
     const { body } = request;
 
     let result: WatchHub;
