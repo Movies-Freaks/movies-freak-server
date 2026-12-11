@@ -42,7 +42,20 @@ Movies Freak Server uses dotenv for the config files, so we need to have the env
 cp sample.env .env/{environment}.env
 ```
 
+## Request validation
+
+The API validates JSON request bodies against the schemas in
+`src/api/v1/schemas.ts` for sign-up, sign-in, movie creation, and watch hub
+creation and replacement. Invalid requests return HTTP 400 with
+`INVALID_REQUEST_BODY` and an `error.errors` array containing field paths and
+messages. The existing `MISSING_IMDB_ID` and `PRIVACY_NOT_SUPPORTED` error
+codes are retained for movie and watch hub creation. Authentication runs before
+body validation on protected endpoints. Watch hub updates require both `name`
+and `privacy`, because PUT replaces those fields rather than applying a patch.
+
 ## Tests
+
+Run `yarn test` to execute the tests in `tests/src`, or pass a test file or directory to run a subset (for example, `yarn test tests/src/unit`). SQL tests require the test database to be configured and migrated.
 
 We have our own test framework called `Classpuccino`, you can find it on the `jesusx21` module.
 To create a test you just need to create a file with the extension `.test.ts` and export a class that extends from the Classpuccion Test Case.

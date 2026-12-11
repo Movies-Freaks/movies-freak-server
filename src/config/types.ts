@@ -5,7 +5,7 @@ export enum DatabaseDriver {
 
 export enum Env {
   CI = 'ci',
-  DEVELOP = 'develop',
+  DEVELOPMENT = 'development',
   PRODUCTION = 'production',
   STAGING = 'staging',
   TESTING = 'test',
