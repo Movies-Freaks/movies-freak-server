@@ -9,8 +9,8 @@ switch (env.NODE_ENV) {
   case 'ci':
     nodeEnv = Env.CI;
     break;
-  case 'develop':
-    nodeEnv = Env.DEVELOP;
+  case 'development':
+    nodeEnv = Env.DEVELOPMENT;
     break;
   case 'production':
     nodeEnv = Env.PRODUCTION;
@@ -22,12 +22,12 @@ switch (env.NODE_ENV) {
     nodeEnv = Env.TESTING;
     break;
   default:
-    nodeEnv = Env.DEVELOP;
+    nodeEnv = Env.DEVELOPMENT;
 }
 
 dotenv({ path: `.env/${nodeEnv}.env` });
 
-const isDevelopEnv = Env.DEVELOP === nodeEnv;
+const isDevelopEnv = Env.DEVELOPMENT === nodeEnv;
 const isProductionEnv = [Env.PRODUCTION, Env.STAGING].includes(nodeEnv);
 const isTestingEnv = [Env.TESTING, Env.CI].includes(nodeEnv);
 

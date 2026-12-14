@@ -1,6 +1,5 @@
 import TestCase from 'tests/src/testCase';
 
-import config from 'config';
 import imdbFactory from 'services/imdb/factory';
 import LocalIMDBGateway from 'services/imdb/local';
 import OMDBGateway from 'services/imdb/omdb';
@@ -29,7 +28,10 @@ export class IMDBFactoryTest extends TestCase {
 
   testThrowErrorWhenCredentialsForOMDBAreNotSent() {
     this.assertThat(
-      () => imdbFactory({ ...config.imdb, driver: IMDBDriver.OMDB })
+      () => imdbFactory({
+        driver: IMDBDriver.OMDB,
+        omdb: { host: '', apiKey: '' }
+      })
     ).willThrow(MissingIMDBCredentials)
   }
 

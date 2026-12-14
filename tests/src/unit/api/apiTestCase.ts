@@ -7,6 +7,7 @@ import TestCase from 'tests/src/testCase';
 import config from 'config';
 import imdbFactory from 'services/imdb/factory';
 import MoviesFreakApp from 'api';
+import { DatabaseDriver, IMDBDriver } from 'config/types';
 import { Database } from 'database';
 import { IMDB } from 'services/imdb/types';
 import { Json } from 'types';
@@ -56,8 +57,8 @@ export default class APITestCase extends TestCase {
   setUp() {
     super.setUp();
 
-    this.database = this.getDatabase(config.database.driver);
-    this.imdb = imdbFactory(config.imdb);
+    this.database = this.getDatabase(DatabaseDriver.MEMORY);
+    this.imdb = imdbFactory({ driver: IMDBDriver.LOCAL });
 
     this.buildTestApp(this.database, this.imdb);
   }

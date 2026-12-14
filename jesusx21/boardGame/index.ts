@@ -42,7 +42,7 @@ export default abstract class BoardGame {
   private host: string;
   private port: number;
 
-  protected endpointBase: string;
+  protected endpointBase!: string;
   protected dependencies: Json;
   protected logger: any;
   protected expressLogger: any;
@@ -72,7 +72,6 @@ export default abstract class BoardGame {
 
     this.add(express.json());
     this.add(express.static(`${os.tmpdir()}`));
-    this.add(this.endpointBase, this.router);
   }
 
   add(fn: any, ...args: any[]) {
@@ -248,6 +247,8 @@ export default abstract class BoardGame {
         this.router.use(`/${resource}`, resourceRouter)
       });
 
+    this.add(this.endpointBase, this.router);
+
     return this;
   }
 
@@ -276,7 +277,7 @@ export default abstract class BoardGame {
 
       try {
         result = await moveToken(req);
-      } catch (error) {
+      } catch (error: any) {
         if (error instanceof TokenNotUsed) throw error;
 
         if (!(error instanceof HTTPError)) {

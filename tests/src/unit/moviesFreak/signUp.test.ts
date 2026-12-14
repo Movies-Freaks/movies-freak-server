@@ -18,7 +18,9 @@ export class SignUpTest extends TestCase {
       this.database,
       'jewHunter@hotmail.com',
       'jewHunter',
-      'ThisIsMyPassword'
+      'ThisIsMyPassword',
+      'Evan',
+      'Peters'
     );
   }
 
@@ -43,13 +45,30 @@ export class SignUpTest extends TestCase {
     const user = await this.database.users.findById(session.userId);
 
     this.assertThat(user).isInstanceOf(User);
-    this.assertThat(user.name).isUndefined();
-    this.assertThat(user.firstLastName).isUndefined();
+    this.assertThat(user.name).isEqual('Evan');
+    this.assertThat(user.firstLastName).isEqual('Peters');
     this.assertThat(user.secondLastName).isUndefined();
     this.assertThat(user.username).isEqual('jewHunter');
     this.assertThat(user.email).isEqual('jewHunter@hotmail.com');
     this.assertThat(user.password.hash).doesExist();
     this.assertThat(user.password.salt).doesExist();
+  }
+
+  async testSignUpCreatesUserWithSecondLastName() {
+    const signUp = new SignUp(
+      this.database,
+      'evan@example.com',
+      'evan',
+      'ThisIsMyPassword',
+      'Evan',
+      'Peters',
+      'Smith'
+    );
+
+    const session = await signUp.execute();
+    const user = await this.database.users.findById(session.userId);
+
+    this.assertThat(user.secondLastName).isEqual('Smith');
   }
 
   async testThrowsErrorWhenEmailWasAlreadyUsed() {
@@ -59,7 +78,9 @@ export class SignUpTest extends TestCase {
       this.database,
       'jewHunter@hotmail.com',
       'junter',
-      'ThisIsMyPassword'
+      'ThisIsMyPassword',
+      'Evan',
+      'Peters'
     );
 
     await this.assertThat(
@@ -74,7 +95,9 @@ export class SignUpTest extends TestCase {
       this.database,
       'junter@hotmail.com',
       'jewHunter',
-      'ThisIsMyPassword'
+      'ThisIsMyPassword',
+      'Evan',
+      'Peters'
     );
 
     await this.assertThat(

@@ -3,7 +3,7 @@ import { Knex } from 'knex';
 type knexConfig = {
   test: Knex.Config;
   ci: Knex.Config;
-  develop: Knex.Config;
+  development: Knex.Config;
   staging: Knex.Config;
   production: Knex.Config;
 };
@@ -25,7 +25,7 @@ const knexConfig: knexConfig = {
       password: 'postgres'
     }
   },
-  develop: {
+  development: {
     client: 'postgres',
     connection: {
       database: 'movies_freak_dev',
