@@ -14,6 +14,8 @@ export class SignUpTest extends APITestCase {
 
     this.userData = {
       email: 'evan@gmail.com',
+      name: 'Evan',
+      firstLastName: 'Peters',
       username: 'evan',
       password: 'americanHorrorStory12'
     };

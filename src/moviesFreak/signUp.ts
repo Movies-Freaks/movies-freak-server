@@ -9,8 +9,8 @@ export default class SignUp {
     private email: string,
     private username: string,
     private password: string,
-    private name?: string,
-    private firstLastName?: string,
+    private name: string,
+    private firstLastName: string,
     private secondLastName?: string
   ) {}
 
@@ -46,7 +46,7 @@ export default class SignUp {
       email: this.email,
       name: this.name,
       username: this.username,
-      firstLastName: this.firstLastName ?? this.username,
+      firstLastName: this.firstLastName,
       secondLastName: this.secondLastName,
     });
 
